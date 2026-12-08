@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { History, Search, Trash2, Save, ScanLine } from 'lucide-react';
-import { api } from '../services/api';
+import { api, resolveAssetUrl } from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
 import StatusBadge from '../components/StatusBadge';
 
@@ -89,7 +89,7 @@ export default function ScanHistoryPage() {
               <div className="md:col-span-3">
                 {s.image_url ? (
                   <img
-                    src={s.image_url}
+                    src={resolveAssetUrl(s.image_url)}
                     alt={s.predicted_disease}
                     className="w-full h-40 object-cover rounded-xl border border-kisan-100"
                   />
